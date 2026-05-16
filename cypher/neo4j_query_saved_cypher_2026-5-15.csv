@@ -1,0 +1,12 @@
+name,description,query,id,parentId,isFolder
+mesCypher,,,0,,true
+top10,,"MATCH (p:Player)-[r:PLAYED_IN]->(g:Game)
+RETURN p.player_name, sum(r.pts) AS total_pts
+ORDER BY total_pts DESC LIMIT 10;",1,0,false
+matchEquipe,,"MATCH (t:Team {abbreviation: 'CHI'})-[:PLAYED_HOME|PLAYED_AWAY]->(g:Game)
+RETURN g.game_date_est, g.pts_home, g.pts_away
+ORDER BY g.game_date_est DESC LIMIT 20;",2,0,false
+saisonEquipe,,"MATCH (t:Team)-[:HAS_RANKING]->(r:Ranking)
+WHERE t.abbreviation = 'GSW'
+RETURN r.season_id, max(r.w) AS wins, max(r.l) AS losses
+ORDER BY r.season_id;",3,0,false
